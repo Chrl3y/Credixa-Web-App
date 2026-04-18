@@ -1,0 +1,22 @@
+{
+  "short_name": "CREDIXA",
+  "name": "CREDIXA Web App",
+  "start_url": "/",
+  "scope": "/",
+  "theme_color": "#2563EB",
+  "background_color": "#fff",
+  "display": "standalone",
+  "description": "CREDIXA Web App is the primary Angular application built on top of Apache Fineract for Credixa operations and financial inclusion workflows.",
+  "icons": [
+    {
+      "src": "assets/images/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

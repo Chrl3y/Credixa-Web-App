@@ -1,0 +1,20 @@
+{
+  "name": "credixa-platform",
+  "private": true,
+  "description": "Monorepo for the CREDIXA web app, Fineract backend, API docs, and deployment assets.",
+  "scripts": {
+    "prepare": "husky",
+    "demo:seed": "node backend/scripts/seed-demo-data.mjs",
+    "frontend:ci": "npm --prefix frontend ci",
+    "frontend:lint": "npm --prefix frontend run lint",
+    "frontend:test": "npm --prefix frontend run test",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:build:prod": "npm --prefix frontend run build:prod",
+    "backend:image:build": "powershell -ExecutionPolicy Bypass -File deploy/build-backend-image.ps1",
+    "deploy:up": "powershell -ExecutionPolicy Bypass -File deploy/up.ps1",
+    "docs:api:fetch": "powershell -ExecutionPolicy Bypass -File docs/api/fetch-api-docs.ps1"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

@@ -1,0 +1,66 @@
+name: build-run
+
+on:
+  push:
+    branches: [main, dev, angular-update-18]
+  pull_request:
+    branches: [main, dev, angular-update-18]
+
+jobs:
+  build:
+    name: Run Lint, Build and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22.9.0'
+
+      - name: Remove frontend node_modules
+        run: rm -rf frontend/node_modules
+
+      - name: Run CI
+        working-directory: frontend
+        run: npm ci
+
+      - name: Fallback - Clean install with regenerated lockfile
+        if: failure()
+        working-directory: frontend
+        run: |
+          echo "npm ci failed - regenerating lockfile and retrying"
+          rm -rf node_modules package-lock.json
+          npm install
+
+      - name: Run eslint
+        working-directory: frontend
+        run: npx eslint .
+
+      - name: Run stylelint
+        working-directory: frontend
+        run: npx stylelint "src/**/*.scss"
+
+      - name: Run prettier
+        working-directory: frontend
+        run: npx prettier . --check
+
+      - name: Run HTMLHint
+        working-directory: frontend
+        run: npx htmlhint "src" --config .htmlhintrc
+
+      - name: Run production build
+        working-directory: frontend
+        run: npm run build:prod
+
+      - name: Deploy to github pages
+        if: ${{ github.event_name == 'push' }}
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: gh-pages
+          FOLDER: frontend/dist/web-app/browser
+          PRESERVE: true
+          SILENT: true

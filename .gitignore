@@ -1,0 +1,36 @@
+.idea/
+.vscode/
+.windsurf/
+.DS_Store
+Thumbs.db
+
+deploy/.env
+
+# Local environment files and secrets
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+!**/.env.template.*
+
+# Build artifacts
+tmpdist-prod/
+tmpdist-sw/
+
+# Local MCP runtime artifacts
+mcp/.tmp-mcp-session-id
+mcp/logs/
+mcp/server/.gradle/
+mcp/server/build/
+mcp/server/target/
+mcp/server/logs/
+
+# Local workspace and tool state
+.claude/
+.obsidian/
+.playwright-cli/
+logs/
+node_modules/
+*.code-workspace
+.mcp.json
+mcp/.mcp.json
